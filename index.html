@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile Setup</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="setup">
+    <section class="card" aria-labelledby="pageTitle">
+      <div id="setupContent">
+        <ol class="steps" aria-label="Setup progress">
+          <li id="accountStep" aria-current="step"><span>1</span> Account details</li>
+          <li id="profileStep"><span>2</span> Student profile</li>
+        </ol>
+
+        <header class="heading">
+          <h1 id="pageTitle">Create your account</h1>
+          <p id="pageDescription">Enter your details to get started.</p>
+        </header>
+
+        <form id="accountForm">
+          <label for="fullName">Full name <span class="required">*</span></label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="100" required>
+
+          <label for="email">Email address <span class="required">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150" required>
+
+          <label for="password">Password <span class="required">*</span></label>
+          <div class="password-field">
+            <input id="password" type="password" autocomplete="new-password" placeholder="Create a password" minlength="8" maxlength="128" aria-describedby="passwordHelp" required>
+            <button id="togglePassword" type="button" class="text-button" aria-pressed="false">Show</button>
+          </div>
+          <p id="passwordHelp" class="hint">Use at least 8 characters.</p>
+
+          <p id="accountError" class="error" role="alert" hidden></p>
+          <p class="demo-note">Frontend preview only. Use demo information; no online account is created.</p>
+          <button class="primary full-width" type="submit">Continue <span aria-hidden="true">→</span></button>
+        </form>
+
+        <form id="profileForm" hidden>
+          <fieldset>
+            <legend>Contact details</legend>
+            <label for="phone">Mobile number <span class="required">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your mobile number" maxlength="25" required>
+            <div class="grid">
+              <div class="field">
+                <label for="city">City <span class="required">*</span></label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Enter city" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="state">State</label>
+                <input id="state" name="state" type="text" autocomplete="address-level1" placeholder="Enter state" maxlength="100">
+              </div>
+            </div>
+            <label for="address">Address</label>
+            <textarea id="address" name="address" autocomplete="street-address" placeholder="Enter your address" rows="2" maxlength="500"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>Academic background</legend>
+            <label for="qualification">Highest qualification <span class="required">*</span></label>
+            <input id="qualification" name="qualification" type="text" placeholder="Enter your highest qualification" maxlength="120" required>
+
+            <label for="course">Course <span class="required">*</span></label>
+            <input id="course" name="course" type="text" placeholder="Enter your course" maxlength="120" required>
+
+            <label for="institution">School / College / University <span class="required">*</span></label>
+            <input id="institution" name="institution" type="text" placeholder="Enter institution name" maxlength="180" required>
+
+            <label for="passingYear">Year of passing</label>
+            <input id="passingYear" name="passingYear" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="Enter year if completed">
+          </fieldset>
+
+          <p id="profileError" class="error" role="alert" hidden></p>
+          <p class="hint save-note">Demo profile information is saved only in this browser.</p>
+          <div class="actions">
+            <button id="backButton" type="button" class="secondary">Back</button>
+            <button class="primary" type="submit">Complete setup</button>
+            
+          </div>
+        </form>
+      </div>
+
+      <div id="success" class="success" role="status" hidden>
+        <span class="check" aria-hidden="true">✓</span>
+        <h1>Profile setup complete!</h1>
+        <p>Your demo student profile has been saved in this browser.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
